@@ -63,7 +63,7 @@ def test_chart_path_traversal_is_blocked(client):
 
 
 def test_missing_api_key_returns_503(tmp_path):
-    api.app.dependency_overrides[get_settings] = lambda: Settings(openai_api_key=None, ds_agent_output_dir=tmp_path)
+    api.app.dependency_overrides[get_settings] = lambda: Settings(ds_agent_provider="gemini", gemini_api_key=None, ds_agent_output_dir=tmp_path)
     try:
         response = TestClient(api.app).post("/analyze", files={"file": ("v.csv", CSV, "text/csv")})
         assert response.status_code == 503

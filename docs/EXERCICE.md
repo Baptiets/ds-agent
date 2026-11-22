@@ -105,7 +105,7 @@ d'erreur (`str(exc)`) dans le `ToolMessage`.
 ```bash
 pytest -m agent -v                # tes tests
 pytest                            # tout le projet
-python -m ds_agent examples/velos.csv -d examples/velos_dictionnaire.md -v   # en vrai (clé OpenAI nécessaire)
+python -m ds_agent examples/velos.csv -d examples/velos_dictionnaire.md -v   # en vrai (clé Gemini gratuite ou Ollama, voir .env.example)
 ```
 
 Quand tout passe, retire `-m "not agent"` dans `.github/workflows/ci.yml` et mets à jour

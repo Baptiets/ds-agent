@@ -6,7 +6,7 @@ rédige une synthèse chiffrée en markdown.
 
 ![CI](https://github.com/Baptiets/ds-agent/actions/workflows/ci.yml/badge.svg)
 
-**Stack :** Python · LangChain · API OpenAI (tool calling) · RAG (TF-IDF ou embeddings) ·
+**Stack :** Python · LangChain · LLM avec tool calling (Gemini, Qwen local via Ollama ou OpenAI) · RAG (TF-IDF ou embeddings) ·
 FastAPI · Docker · pytest · GitHub Actions
 
 ## État du projet
@@ -27,7 +27,7 @@ flowchart LR
     U[CSV + question] --> API[FastAPI / CLI]
     API --> S[DataSession<br/>DataFrame + dictionnaire]
     S --> A[Boucle d'agent]
-    A <-->|tool calling| L[LLM OpenAI]
+    A <-->|tool calling| L[LLM<br/>Gemini / Ollama / OpenAI]
     A --> T1[dataset_overview]
     A --> T2[describe_column]
     A --> T3[run_pandas]
@@ -55,8 +55,18 @@ envoyé au LLM : seuls les résultats des outils (résumés, tronqués) le sont.
 git clone https://github.com/Baptiets/ds-agent.git && cd ds-agent
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env        # puis renseigne OPENAI_API_KEY
+cp .env.example .env        # puis renseigne GEMINI_API_KEY (gratuite) ou choisis Ollama
 ```
+
+### Choisir le modèle (gratuit)
+
+Le fournisseur se choisit dans le `.env` avec `DS_AGENT_PROVIDER`, sans changer le code :
+
+| Fournisseur | Coût | Configuration |
+|---|---|---|
+| `gemini` (défaut) | gratuit, avec limites de requêtes | clé sur [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → `GEMINI_API_KEY` |
+| `ollama` | gratuit, en local | installer [Ollama](https://ollama.com) puis `ollama pull qwen3:8b` |
+| `openai` | payant | `OPENAI_API_KEY` |
 
 ### En ligne de commande
 
