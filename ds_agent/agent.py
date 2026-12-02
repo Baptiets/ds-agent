@@ -96,19 +96,48 @@ def run_agent(
     tools = build_tools(session)
     tools_by_name = {tool.name: tool for tool in tools}
 
-    # TODO(Baptiste) 1 : donner les outils au LLM (bind_tools).
+    llm_tools = llm.bind_tools(tools)
 
-    # TODO(Baptiste) 2 : construire la liste de messages initiale (système + question).
+    system_message = SystemMessage(content=build_system_prompt(session=session))
+    human_message = HumanMessage(content=question)
+    liste_message = [system_message, human_message]
+    steps = []
 
-    # TODO(Baptiste) 3 : la boucle, au plus `max_steps` appels au LLM :
-    #   a. appeler le LLM avec tout l'historique et ajouter sa réponse à l'historique ;
-    #   b. pas de tool_calls → c'est la synthèse finale, on renvoie l'AgentResult ;
-    #   c. sinon, pour chaque tool_call (un dict avec "name", "args", "id") :
-    #        - retrouver l'outil dans tools_by_name et l'exécuter avec tool.invoke(args) ;
-    #        - gérer les erreurs (outil inconnu, exception) sans faire planter l'agent ;
-    #        - ajouter un ToolMessage(content=..., tool_call_id=...) à l'historique ;
-    #        - enregistrer un AgentStep.
+    for _ in range(max_steps):
+      response: AIMessage = llm_tools.invoke(liste_message) 
+      liste_message.append(response)
+    
+      if not response.tool_calls:
+        agent_result = AgentResult(report=response.content,
+                                  steps=steps,
+                                  charts=session.chart_paths)
+        return agent_result
+  
+      for call in response.tool_calls:
+        name_tool = call["name"]
+        args_tool = call["args"]
+        id_tool = call["id"]
 
-    # TODO(Baptiste) 4 : si on sort de la boucle sans synthèse → MAX_STEPS_REPORT, stopped_early=True.
+        tool = tools_by_name.get(name_tool)
+        error = False
 
-    raise NotImplementedError("La boucle de l'agent est à implémenter : voir docs/EXERCICE.md")
+        try:
+          if tool is None:
+             tool_dispo = ", ".join(tools_by_name.keys())
+             raise ValueError(f"Outil inconnu : {name_tool}. Outils disponibles : {tool_dispo}")
+          
+          output = content = tool.invoke(args_tool)
+        except Exception as exc:
+          content = exc
+          error = True  
+
+        content = str(content)
+        tool_message = ToolMessage(content=content, tool_call_id=id_tool)
+        agent_step = AgentStep(tool_name=name_tool, tool_args=args_tool, output=content, error=error)
+
+        liste_message.append(tool_message)
+        steps.append(agent_step)
+
+
+    agent_result = AgentResult(report=MAX_STEPS_REPORT, steps=steps, charts=session.chart_paths, stopped_early=True)
+    return agent_result
