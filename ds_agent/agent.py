@@ -1,14 +1,13 @@
-"""Boucle de l'agent — LA PARTIE À ÉCRIRE PAR TOI.
+"""Boucle de l'agent (ReAct) : le LLM choisit des outils, le code les exécute, jusqu'à la synthèse.
 
-Tout le reste du projet (outils, RAG, API, Docker, tests) est prêt. Ici, il manque le
-cœur : la boucle qui fait dialoguer le LLM et les outils.
+`run_agent` fait dialoguer le modèle et les outils de `tools.py` :
+- le modèle reçoit toute la conversation et la liste des outils ;
+- chaque demande d'outil est exécutée, et son résultat (ou son erreur) lui est renvoyé ;
+- la boucle s'arrête sur une réponse sans outil (la synthèse) ou après `max_steps` appels.
 
-Lis docs/EXERCICE.md avant de commencer : il explique le principe et donne les indices.
-Les tests de tests/test_agent.py décrivent précisément le comportement attendu :
+Le comportement attendu est spécifié par tests/test_agent.py (faux LLM, sans clé API) :
 
     pytest -m agent -v
-
-Quand ils passent tous, l'agent fonctionne aussi en vrai (API, CLI) avec ChatOpenAI.
 """
 
 from __future__ import annotations
@@ -20,7 +19,6 @@ from typing import Any
 from ds_agent.session import DataSession
 from ds_agent.tools import build_tools
 
-# Messages LangChain dont tu auras besoin (déjà importés pour toi) :
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage  # noqa: F401
 
 DEFAULT_QUESTION = (
@@ -50,7 +48,7 @@ class AgentResult:
 
 
 def build_system_prompt(session: DataSession) -> str:
-    """Prompt système (fourni). Tu peux l'améliorer, c'est même conseillé."""
+    """Prompt système : rôle, méthode d'analyse et format de la synthèse."""
     has_dictionary = session.retriever is not None
     return f"""Tu es un data scientist rigoureux. Tu analyses le fichier « {session.dataset_name} » \
 chargé dans un DataFrame pandas, uniquement à l'aide des outils fournis.

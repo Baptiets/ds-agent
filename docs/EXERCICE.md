@@ -1,5 +1,8 @@
 # Exercice : écrire la boucle de l'agent
 
+> ✅ **Exercice terminé** : la boucle est dans [`ds_agent/agent.py`](../ds_agent/agent.py) et les 8 tests passent.
+> Ce document reste comme trace de la démarche et des questions d'entretien associées.
+
 Tout le projet est prêt sauf `run_agent` dans [`ds_agent/agent.py`](../ds_agent/agent.py).
 C'est volontaire : c'est la partie qu'on te demandera d'expliquer en entretien, donc c'est
 toi qui l'écris. Compte 30 à 60 lignes de code.
@@ -108,8 +111,6 @@ pytest                            # tout le projet
 python -m ds_agent examples/velos.csv -d examples/velos_dictionnaire.md -v   # en vrai (clé Gemini gratuite ou Ollama, voir .env.example)
 ```
 
-Quand tout passe, retire `-m "not agent"` dans `.github/workflows/ci.yml` et mets à jour
-la section « État du projet » du README.
 
 ## 6. Pour aller plus loin (et avoir des choses à raconter)
 
