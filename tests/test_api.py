@@ -44,15 +44,6 @@ def test_analyze_returns_report_and_serves_charts(client, monkeypatch):
     assert client.get(chart_url).status_code == 200
 
 
-def test_analyze_returns_501_while_agent_loop_is_not_implemented(client, monkeypatch):
-    def not_implemented(*args, **kwargs):
-        raise NotImplementedError("à implémenter")
-
-    monkeypatch.setattr(api, "run_agent", not_implemented)
-    response = client.post("/analyze", files={"file": ("ventes.csv", CSV, "text/csv")})
-    assert response.status_code == 501
-
-
 def test_invalid_csv_returns_400(client):
     response = client.post("/analyze", files={"file": ("vide.csv", b"", "text/csv")})
     assert response.status_code == 400

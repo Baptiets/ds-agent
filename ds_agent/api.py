@@ -83,10 +83,7 @@ async def analyze(
     except Exception as exc:  # CSV illisible, encodage, etc.
         raise HTTPException(status_code=400, detail=f"CSV illisible : {exc}") from exc
 
-    try:
-        result = run_agent(question, session, llm, max_steps=settings.ds_agent_max_steps)
-    except NotImplementedError as exc:
-        raise HTTPException(status_code=501, detail=str(exc)) from exc
+    result = run_agent(question, session, llm, max_steps=settings.ds_agent_max_steps)
 
     return AnalyzeResponse(
         run_id=run_id,

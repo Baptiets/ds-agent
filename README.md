@@ -18,7 +18,9 @@ FastAPI · Docker · pytest · GitHub Actions
 | RAG sur le dictionnaire de données | ✅ |
 | API FastAPI + ligne de commande | ✅ |
 | Docker + CI | ✅ |
-| **Boucle de l'agent** (`ds_agent/agent.py`) | 🚧 en cours — voir [docs/EXERCICE.md](docs/EXERCICE.md) |
+| Boucle de l'agent (`ds_agent/agent.py`), 8 tests de spécification | ✅ |
+| Premier lancement sur données réelles, outil supplémentaire | 🚧 en cours |
+| Évaluation chiffrée, suivi des expériences (MLflow) | 📋 prévu |
 
 ## Fonctionnement
 
@@ -103,8 +105,8 @@ servent à vérifier que l'agent trouve ce qu'il doit trouver.
 ## Tests
 
 ```bash
-pytest -m "not agent"   # outils, RAG, bac à sable, API (sans clé API)
-pytest -m agent         # spécification de la boucle d'agent (faux LLM, sans clé API)
+pytest                  # tout le projet, sans clé API
+pytest -m agent -v      # seulement la spécification de la boucle d'agent (faux LLM)
 ```
 
 Les tests de la boucle d'agent utilisent un faux LLM qui rejoue des réponses écrites à

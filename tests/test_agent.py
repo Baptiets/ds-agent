@@ -1,14 +1,10 @@
 """Tests de spécification de la boucle d'agent (ds_agent/agent.py).
 
-Ils échouent tant que run_agent n'est pas implémentée : c'est normal, c'est ton objectif.
-
     pytest -m agent -v
 
 Ils utilisent un faux LLM (ScriptedChatModel, dans conftest.py) qui renvoie des réponses
-écrites à l'avance : pas besoin de clé API, et on peut vérifier exactement ce que ta
-boucle envoie au modèle.
-
-Quand tout passe, retire `-m "not agent"` de .github/workflows/ci.yml.
+écrites à l'avance : pas besoin de clé API, et on peut vérifier exactement ce que la
+boucle envoie au modèle (messages, identifiants d'appels, erreurs, limite d'étapes).
 """
 
 import pytest

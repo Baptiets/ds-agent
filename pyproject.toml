@@ -34,5 +34,5 @@ include = ["ds_agent*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "agent: tests de spécification de la boucle d'agent (à faire passer en implémentant ds_agent/agent.py)",
+    "agent: tests de spécification de la boucle d'agent (ds_agent/agent.py), avec un faux LLM",
 ]
