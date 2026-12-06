@@ -31,4 +31,4 @@ def test_default_model_depends_on_provider():
 
 def test_get_llm_builds_a_chat_model():
     llm = get_llm(make(ds_agent_provider="gemini", gemini_api_key="k"))
-    assert llm.model_name == "gemini-2.5-flash"
+    assert llm.model_name == "gemini-3.6-flash"
