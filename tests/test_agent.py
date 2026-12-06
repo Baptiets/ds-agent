@@ -143,3 +143,14 @@ def test_charts_are_returned(session, scripted_llm):
 
     assert len(result.charts) == 1
     assert result.charts[0].exists()
+
+
+def test_report_is_text_when_content_is_a_list_of_blocks(session, scripted_llm):
+    # Avec Gemini, la réponse finale arrive en liste de blocs (le texte + la thought signature).
+    llm = scripted_llm(
+        [AIMessage(content=[{"type": "text", "text": "Synthèse directe", "extras": {"signature": "abc"}}])]
+    )
+
+    result = run_agent("Résume", session, llm)
+
+    assert result.report == "Synthèse directe"
