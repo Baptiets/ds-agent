@@ -44,7 +44,7 @@ def get_llm(settings: Settings | None = None):
         return ChatGoogleGenerativeAI(
             model=settings.model_name,
             google_api_key=gemini_api_key(settings),
-            temperature=settings.ds_agent_temperature,
+            # Pas de température : les modèles Gemini 3 ont des réglages d'échantillonnage fixes.
             max_retries=5,  # relance automatique, utile avec les limites de l'offre gratuite (erreur 429)
         )
 
