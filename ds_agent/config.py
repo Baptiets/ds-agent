@@ -10,7 +10,7 @@ Provider = Literal["gemini", "ollama", "openai"]
 
 # Modèle utilisé par défaut pour chaque fournisseur (tous supportent le tool calling).
 DEFAULT_MODELS: dict[str, str] = {
-    "gemini": "gemini-2.5-flash",
+    "gemini": "gemini-3.6-flash",
     "ollama": "qwen3:8b",
     "openai": "gpt-4.1-mini",
 }

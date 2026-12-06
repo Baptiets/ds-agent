@@ -12,6 +12,7 @@ authors = [{ name = "Baptiste Lopez" }]
 dependencies = [
     "langchain-core>=0.3",
     "langchain-openai>=0.2",
+    "langchain-google-genai>=4.0",
     "pandas>=2.2",
     "numpy>=1.26",
     "matplotlib>=3.8",
